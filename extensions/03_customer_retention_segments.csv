@@ -1,5 +1,0 @@
-customer_segment,customer_count,pct_of_customers,total_orders,total_revenue_inr,pct_of_revenue,avg_customer_ltv_inr,avg_active_span_days
-1. One-Time Buyer (1 order),33659,43.38,33659.0,216651189.0,21.96,6436.65,0.0
-2. Repeat Buyer (2-3 orders),37626,48.5,87559.0,584664994.0,59.26,15538.86,378.1
-3. Regular Buyer (4-6 orders),6218,8.01,26872.0,181778315.0,18.42,29234.21,603.7
-4. Loyal Buyer (7+ orders),81,0.1,580.0,3532020.0,0.36,43605.19,746.1
