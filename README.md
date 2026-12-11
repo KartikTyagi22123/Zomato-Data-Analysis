@@ -1,3 +1,63 @@
+> **Attribution:** Forked from [ShaikhBorhanUddin/Zomato-Data-Analysis](https://github.com/ShaikhBorhanUddin/Zomato-Data-Analysis) (MIT License). All original datasets, notebooks, and baseline queries belong to [@ShaikhBorhanUddin](https://github.com/ShaikhBorhanUddin). The section below documents my independent SQL audit, customer retention analysis, and Tableau dashboard extension.
+
+---
+
+# Extension: Data Quality Audit, Customer Retention & Executive Dashboard
+
+**[View Live Interactive Dashboard on Tableau Public](https://public.tableau.com/views/ZomatoOrderRetentionRevenueExtension/ZomatoExecutiveDashboard)**
+
+![Zomato Executive Dashboard](extensions/zomato_dashboard.png)
+
+## What I Added to This Fork
+The original repository explores cuisines, top spenders, and order timing via SQL and static Python plots. In this fork, I added three production-style deliverables inside the [`extensions/`](extensions/) folder:
+1. **Raw Data Quality Audit (DuckDB SQL):** Checked all 150,281 raw rows in `orders.csv` before analysis, catching invalid order values, missing restaurant foreign keys, and mixed currencies.
+2. **Customer Retention & LTV Segmentation (`zomato_retention_and_audit.sql`):** Wrote SQL queries using CTEs, `JOIN`s, and window functions (`LAG`, `SUM() OVER`) to measure monthly growth, repeat-order behavior, and city/demographic revenue splits.
+3. **Interactive Tableau Public Dashboard:** Built a 1-page executive view covering monthly revenue trends, retention segments, top 10 cities (with a live cuisine filter), and customer occupation/gender splits.
+
+---
+
+## Key Findings (Oct 2017 – Jun 2020)
+
+After filtering out invalid rows, the analysis covers **148,670 valid orders** totaling **₹98.66 Cr** across **77,584 unique customers**.
+
+| Customer Segment | Customers | % of Customers | Revenue (INR) | % of Revenue | Avg. Lifetime Spend | Avg. Active Span |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **One-Time Buyer (1 order)** | 33,659 | 43.38% | ₹21.67 Cr | 21.96% | ₹6,437 | 0 days |
+| **Repeat Buyer (2–3 orders)** | 37,626 | 48.50% | ₹58.47 Cr | 59.26% | ₹15,539 | 378 days |
+| **Regular Buyer (4–6 orders)** | 6,218 | 8.01% | ₹18.18 Cr | 18.42% | ₹29,234 | 604 days |
+| **Loyal Buyer (7+ orders)** | 81 | 0.10% | ₹0.35 Cr | 0.36% | ₹43,605 | 746 days |
+
+* **Heavy drop-off after order #1:** 43.4% of customers never place a second order and account for just 22.0% of total revenue.
+* **Repeat buyers carry the business:** The 56.6% of customers who return (2+ orders) generate 78.0% of total revenue.
+* **Near-zero high-frequency loyalty:** Only 81 users (0.10%) reach 7+ orders over nearly 3 years, even though their lifetime value (₹43,605) is 6.8x higher than a one-time buyer's.
+
+## Practical Recommendations
+1. **Target the 1st-to-2nd order conversion:** Trigger a time-limited second-order incentive within 14 days of a customer's first purchase—moving even 10% of one-time buyers into the 2–3 order tier yields a major revenue lift.
+2. **Introduce a 4th-order loyalty milestone:** The steep drop from Repeat (48.5%) to Regular (8.0%) suggests weak mid-funnel engagement; a simple milestone perk after order #3 could push more users into higher-LTV brackets.
+3. **Focus retention spend on top-performing city/cuisine pairs:** Use the dashboard's cuisine filter to direct promotional budgets toward high-volume local segments rather than blanket discounts.
+
+## Data Cleaning Log & Caveats
+* **Invalid order amounts:** 1,611 rows (1.07%) had `sales_amount <= 0` (including `-1` entries) and were excluded from revenue calculations.
+* **Missing restaurant links:** 1,617 rows (1.08%) had null `r_id` values; these were retained in overall order/retention counts but excluded from restaurant-joined city/cuisine breakdowns.
+* **Currency standardization:** 2 orders were recorded in `USD` instead of `INR` and were converted at a fixed rate of ₹83/USD for reporting consistency.
+* **AOV sanity check (Important Limitation):** The dataset's average order value is ~₹6,636, which is much higher than typical single-meal food delivery orders. This indicates the underlying public dataset likely reflects bulk/catering orders or synthetic sales values, so absolute rupee figures should be treated as directional rather than live Zomato financials.
+
+---
+
+
+
+*(Original repository README preserved below)*
+
+
+
+
+
+
+
+
+
+
+
 # Zomato Data Analysis
 <!-- Project Badges -->
 ![Made with](https://img.shields.io/badge/Made%20with-SQL-blue?logo=postgresql)
